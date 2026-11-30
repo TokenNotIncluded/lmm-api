@@ -4,6 +4,8 @@
 
 这里维护 LMM API 的 Recipkg 配方和固定源码版本。LMM API 提供模型网关、AI 助手和 MCP 工具授权。
 
+**LMM API 把工具市场、AI 助手和团队工作区连接在一起。** 你可以在市场发现 MCP 工具，为助手授权，并设置调用预算。团队成员共用一套身份、权限和用量记录。
+
 ```sh
 recipkg check recipes/lmm-api
 recipkg build recipes/lmm-api --lang zh-CN

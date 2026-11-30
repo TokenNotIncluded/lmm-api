@@ -4,6 +4,8 @@
 
 This repository contains the Recipkg recipes and pinned implementation for LMM API, a model gateway with AI assistants and MCP tool access.
 
+**LMM API brings a tool marketplace, AI assistants, and team workspaces together.** Discover MCP tools, grant an assistant access, and set a budget for its calls. Team members share identity, permissions, and usage records.
+
 ```sh
 recipkg check recipes/lmm-api
 recipkg build recipes/lmm-api --lang en
