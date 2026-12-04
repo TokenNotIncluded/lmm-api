@@ -53,7 +53,7 @@ Core 使用 [zconv](https://crates.io/crates/zconv) 完成模型协议转换，�
 
 ### 认证、会话与客户端
 
-须保留：注册；bcrypt/Argon2 密码；邮箱的绑定、验证与重置；验证码、Turnstile、邀请码与条款；登录、刷新与注销；会话列表与定向撤销；旧个人 token 的轮换；个人与团队 API Key 的创建、完整更新、显示与撤销；以及 Key 的组、IP、别名和预算限制。高权限动作要求真实的当前 Session，API Key 和 host token 不能代替。密码重置会撤销旧会话，旧 token 的轮换要求 Session。
+须保留：注册；bcrypt/Argon2 密码；邮箱的绑定、验证与重置；验证码、Turnstile 与条款；登录、刷新与注销；会话列表与定向撤销；旧个人 token 的轮换；个人与团队 API Key 的创建、完整更新、显示与撤销；以及 Key 的组、IP、别名和预算限制。高权限动作要求真实的当前 Session，API Key 和 host token 不能代替。密码重置会撤销旧会话，旧 token 的轮换要求 Session。
 
 MFA 在密码通过阶段只下发短期 challenge，并绑定 purpose、user、auth_version、期限和尝试次数。须分别验证：TOTP 窗口、一次性 backup code、恢复、启停时的代际撤销，以及并发消费。Passkey 须核对 RP ID、origin、challenge、签名计数、用户验证与会话绑定；过期、重放和错误用途一律拒绝。
 
@@ -69,7 +69,7 @@ HumanGrant 须保留：明确的人工 consent、Ed25519 请求签名与 nonce�
 
 Web 须保留“Continue with human beings”、enabled/ready 的显示规则、root 的真实 Cookie 设置、独立的审批页和本人撤销。purpose 作为不可信文本展示，权限默认不勾选，开关恢复后不得复活旧 grant。须验证从真实 Cookie 登录到 consent、claim、profile、revoke 的完整流程，以及 PG 并发、进程重启和撤销；测试登录 seam 不能代替真实的主机流程。
 
-## 资金、订阅与历史迁移
+## 资金与历史迁移
 
 账本使用有界整数，`credit_500k_usd` 以 500000 单位对应 1 USD；历史单位须由冻结的来源及转换证明确定。wallet、debt、affiliate、预留、收入和持续托管权利分别保留。金额未知时，不得按零、当前汇率、当前目录或时间去猜；原始整数、unknown 原因与来源一并保留。
 
@@ -77,15 +77,15 @@ Web 须保留“Continue with human beings”、enabled/ready 的显示规则、
 
 导入由独立的 owner，在获得明确授权的隔离目标内原子执行；运行服务和 worker 须已停止，不得有并发 client，runtime 与 Go 也不能导入或重写来源。同 ID、同材料可精确重放；同 ID 异 mapping 或异 ID 冲突则拒绝；须保证目标事实的 CAS、无关表与序列不变，以及账本守恒。COMMIT 结果未知时，先结束原连接并取得 advisory fence，再查原 ID，不得换 ID 或盲目重试。后续导入阶段或应用开始写入之后，不能重跑早期的严格回放。
 
-同一份账本，为模型、商店、支付与工具提供有来源、受授权且幂等的各类操作：预留、结算与退款，订阅消费，转账，兑换与礼品，affiliate 的收益与追偿，以及 bounty escrow 与释放。Go 不得选择任意账户执行通用的 post-json；历史开账不得伪造成模型请求、新充值或旧回调的重放。Key hash 无法推导出明文，无法等价恢复时，执行明确的轮换或撤销策略。
+同一份账本，为模型、商店、支付与工具提供有来源、受授权且幂等的各类操作：预留、结算与退款，转账与礼品，affiliate 的收益与追偿，以及 bounty escrow 与释放。Go 不得选择任意账户执行通用的 post-json；历史开账不得伪造成模型请求、新充值或旧回调的重放。Key hash 无法推导出明文，无法等价恢复时，执行明确的轮换或撤销策略。
 
 旧站普通钱包的模型预扣，须按固定来源保留可用性：估计预扣与完整授权的费用上界分别冻结，不能因整段上下文的最坏额，就把原本付得起短请求的账号一概拒绝。估计值不是供应商的 token 上界，也不是实际用量；最终只依据权威用量、原价和原付款方结算。兼容路径在单一事务内补足预留并结算；现金不足时，只能按经来源核对的普通模型消费规则，为该请求建立受限欠款，不得绕过 Key 或共享预算、订阅权益或技术上界，也不开放通用的任意欠费。重复、并发、撤权后已发生的消费、提交未知，以及退款时的现金与欠款拆分，须保留与原操作的绑定；用量未知时保持待对账，不按估计值或零结算。启用特定的旧站兼容策略，不得全局改变原生的默认预留规则。
 
-原生的余额订阅、兑换、签到和红包，按已确认的整数 credits 运作；未知的历史法币估值，不会使这些价格与授权明确的既有业务失效。订阅保留购买、续期、取消和未用退款，管理员保留绑定、失效和删除操作。价格、额度和回执不随 USD/CNY 的展示偏好改写；外部支付仍须使用真实渠道和明确报价。
+原生签到按已确认的整数 credits 运作。奖励与回执不随 USD/CNY 的展示偏好改写。外部支付仍须使用真实渠道和明确报价。
 
-订阅用量按套餐约定的账期结转，永久不重置的套餐沿用原用量。退役用户和管理员的手动软重置、硬重置、批量重置及重置券。Web、CLI、原生与兼容 API 均移除相关入口，兑换码和红包也停止发放或核销重置券。保留历史用量代次、请求归属和财务凭据。历史请求的结算与退款仍计入原账期和原代次。
+订阅及订阅重置、兑换码、优惠码（含助手每周充值优惠码）、红包、商店商品优惠码、邀请与推荐返佣、io.net 模型部署均退役。Web、CLI、助手、工具、后台管理和公开 API 不再提供这些能力。新请求使用获准的原付款账户钱包和现有预算。历史偏好曾允许钱包的账户可继续用钱包。仅授权订阅的旧偏好拒绝新扣款，直到用户明确授权钱包付款。旧请求继续依据原付款方、账期和用量代次结算、退款与对账。商店既有订单继续按已冻结的价格与交付证据处理。既有返佣余额仍可按原授权领取，历史退款继续追偿；注册不绑定邀请码，新收款不产生推荐返佣。上线前核对支付商仍在自动续费的合同和 io.net 仍在运行的实例。
 
-须验证：负余额与先偿债；affiliate 分离；整数溢出与舍入；订阅的时区、DST、月末、never 与无限；共用预算；历史 Key 与新预留；撤权期间的合法退款；并发与重复导入；错误的来源、映射、归属、角色、实例与 catalog；部分 SQL 回滚；以及 ACK 丢失。应用的实际余额，与逐账户、逐币种、逐周期及总账的对账须同时成立；单纯的 RecordingLedger 或 plan 比较，不能证明已完成迁移。
+须验证：负余额与先偿债；affiliate 分离；整数溢出与舍入；历史订阅的时间边界及原账期证据；共用预算；历史 Key 与新预留；撤权期间的合法退款；并发与重复导入；错误的来源、映射、归属、角色、实例与 catalog；部分 SQL 回滚；以及 ACK 丢失。应用的实际余额，与逐账户、逐币种、逐周期及总账的对账须同时成立；单纯的 RecordingLedger 或 plan 比较，不能证明已完成迁移。
 
 ## 历史读取与财务导出
 
@@ -101,21 +101,21 @@ CSV/JSON/完整财务 ZIP 按字段白名单，禁止秘密、opaque metadata、
 
 ## 支付与退款
 
-[PAYMENT_PARITY.md](PAYMENT_PARITY.md) 是 provider 及旧行为来源的细化合同；钱包、订阅、商店、退款、管理分别实现和验收。
+[PAYMENT_PARITY.md](PAYMENT_PARITY.md) 是 provider 及旧行为来源的细化合同；钱包、商店、退款、管理分别实现和验收。
 
 | 对象 | 保留范围 |
 | --- | --- |
 | EPay | 支付宝/微信 CNY、Linux DO LDC、自定义 type、钱包充值、一次性套餐购买；通用 EPay 的查询/退款按具体上游能力或人工处理 |
-| Stripe | 钱包 Checkout/异步支付/过期，订阅首购/周期/失败/状态，钱包原 PaymentIntent 退款；订阅退款是独立产品目标 |
-| Creem | 服务端固定 one-time 商品与金额；订阅商品/价格/币种/周期、首购/续费/生命周期；旧版没有自动退款不能描述为已有能力 |
-| Waffo Global | 独立 SDK/凭据/环境/服务端子方式/企业账单、钱包支付及全额/部分退款；旧固定路由没有订阅 checkout |
+| Stripe | 钱包 Checkout、异步支付、过期及绑定原 PaymentIntent 的退款 |
+| Creem | 服务端固定 one-time 商品与金额，旧版自动退款缺口保留 |
+| Waffo Global | 独立 SDK/凭据/环境/服务端子方式/企业账单、钱包支付及全额/部分退款 |
 | Waffo Pancake | 钱包、one-time/recurring 套餐映射、周期与生命周期、原交易退款、地区/语言/币种、商品管理、customer portal、超时上游查询 |
 | Coinbase Business | 新增个人钱包：Core USD 报价与同额 USDC，独立 test/live、持久原 idempotency key、Core 验签及一次入账；默认关闭、自动退款关闭 |
 | FastPay | 明确退役，不注册/启用/迁成可用渠道；历史标记和未知 provider 拒绝 fixtures 保留 |
 
 五类旧 provider 下的七个钱包预设为 EPay 支付宝、EPay 微信、Linux DO Credit、Stripe、Creem、Waffo Global、Waffo Pancake。卡、Apple Pay、Google Pay 是 Global 的子方式。Linux DO 绑定 `https://credit.linux.do/epay`，LDC 与现金分列；普通 EPay 不继承其网关、退款或单位合同。
 
-渠道独立配置启用条件、秘密/环境、商品/支付方式和单位；秘密只写，公开目录仅返回本人可用的非敏感字段。受众、注册等待、限额和权限在服务端执行；钱包与订阅独立判断。Pancake catalog/pair/save、subscription-product/product-options 和 Session-only portal 绑定服务端 customer/store/environment，登录证明不落日志/缓存。关闭新下单后，旧单按原配置继续查询、回调和退款；本地 checkout 超时不能直接关单，须查询上游并保留 pending/未知/已付义务。
+渠道独立配置启用条件、秘密/环境、商品/支付方式和单位；秘密只写，公开目录仅返回本人可用的非敏感字段。受众、注册等待、限额和权限在服务端执行。Pancake catalog/pair/save 和 Session-only portal 绑定服务端 customer/store/environment，登录证明不落日志/缓存。关闭新下单后，旧单按原配置继续查询、回调和退款；本地 checkout 超时不能直接关单，须查询上游并保留 pending/未知/已付义务。
 
 入账链为原始回调 → Core 独立验签与 intent/商户/环境/订单/交易/币种/金额/产品/时间窗绑定 → 持久 accepted proof → Go 持久队列 → Core 幂等账本。可靠 ACK 只能在 Core 接纳后发送；未接纳的陈旧事件仍拒绝，已接纳证明不退化成短时签名缓存。EPay 共用签名密钥只留 Core，Go 只能取得已存在 intent 的 GET/POST checkout，不能任意代签；Global 除签名外还需 Core 持私有凭据对原交易独立 inquiry。
 
@@ -133,7 +133,7 @@ Web 先读服务端渠道和精确十进制整数报价，再明确确认。原�
 
 Go 状态机与 Core reserve/capture/refund/reconcile 通过窄 RPC 衔接；CompleteDelivery 只消费原订单已批准 capture grant。外部交付不占账本事务；UNKNOWN 保留原订单/键并查原命令，不自动退款、补扣或重建订单。余额、商户 EPay 人工退款、Pancake ticket/执行查询/签名通知、Linux DO 全额退款按各自合同处理；受理不等于实际资金完成。
 
-客服用户/管理者/历史消息按所有者和参与者隔离；平台人工支持与商店客服各自授权。保留运营、推广/分享/广告/推荐/游戏/RSS、HeroSMS 邮箱/SMS、远端模型部署管理、平台充值折扣、内容审核、通知/签名 webhook、汇率，以及旧版实际存在的相关页面/API。按固定旧源码确认各行为，不自造旧版没有的要求；新增目标明确标明来源。
+客服用户/管理者/历史消息按所有者和参与者隔离；平台人工支持与商店客服各自授权。保留运营、分享、广告、游戏与 RSS、HeroSMS 邮箱/SMS、内容审核、通知/签名 webhook、汇率，以及旧版实际存在的相关页面/API。按固定旧源码确认各行为，不自造旧版没有的要求；新增目标明确标明来源。
 
 真实 Core+Go+独立 PG 验证付费购买、库存提交失败、退款/结算竞争、重复/乱序交付、撤权、买家停用后的合法退款、卖家先偿债、累计退款/数量上限和原价/收款人/payer/hash 篡改。条款缺失/过期拒绝后订单、预留和库存均不变；访客和关闭 capability、跨客服参与者、模块 PG 持久化与 OS 重启分别验证。免费订单、内存 funds 或直接改 balance 不抵扣付费验收。
 
@@ -173,11 +173,11 @@ OpenAiChatV1 仍要求显式 text/audio，旧收据按原冻结版本恢复。�
 
 真实 Core OS 故障覆盖 dispatch 前后、partial 输出、终态持久后 finalize 前及 COMMIT ACK 丢失；逐 attempt 记录外发次数，恢复不得再调用不确定操作、重复结算或丢 checkpoint。验证各格式 golden/差分、真实 PG 预算、取消/重连、group/IP/alias、同 key 异请求、个人/团队/平台资金隔离；停止 Go 后已接纳模型流继续按原合同处理。
 
-## 助手、商店与 ssmcpd
+## 商店、客服与 ssmcpd
 
-普通对话、平台客服/赞助、预设复制、历史/归档、系统 prompt、工具范围、附件、setup guide。旧工具市场停止发布、上架、按次收费和抽成，旧订单、退款和账本继续留存。
+控制台侧栏将「使用 AI」改为「数据分析」，只收录总览、模型仪表盘、用量日志和排行榜。模型定价与 API Key 管理属于开发者分组。产品退役内置 AI 助手、AI 客服、绘图工作台、对话记录和通用待办，以及对应的 HTTP/RPC、导航、设置和浏览器工具入口。旧配置不能重新启用这些产品功能；保留程序化模型 API（含图片生成）、人工工单、历史计量及已发生的结算记录。
 
-客服对话向模型转交完整的已完成历史。上下文上限为 64 个已完成回合，且消息正文与待发送用户消息累计不超过 64 KiB UTF-8。超限时拒绝继续该对话并提示开启新对话，历史保持可读。不得压缩、摘要或丢弃旧消息来续聊。
+旧工具市场停止发布、上架、按次收费和抽成，旧订单、退款和账本继续留存。
 
 商店商品及历史市场工具的 AI 审核各有独立 `off`、`assist`、`auto` 模式，默认 off。assist 只留下私密建议并等待人工；auto 只在可信分类成功、当前仍为 auto 且提交版本匹配时决定。旧 assist 作业不能因开关变更自动批准。路由/供应商故障、超限、私有工具或技术校验失败均保留人工审核；工具还要求新鲜的远程验证、`ValidationDigest == Digest` 与计量检查。市场审核不继承聊天处罚、钱包扣费或账号制裁。
 
@@ -185,13 +185,7 @@ OpenAiChatV1 仍要求显式 text/audio，旧收据按原冻结版本恢复。�
 
 设置读取限管理员，写入限超级管理员，两个模式字段均必填，未知字段、尾随 JSON 和非法模式拒绝；启用需实际审核路由，修改不改变聊天罚款策略。历史仅当前启用的 owner 或管理员可读，按 job ID 倒序最多 20 条，工具默认当前草稿/线上版本，显式版本必须属于原服务；缺分类为 null，公开目录不含审核元数据。市场任务使用独立完成事务，旧聊天完成入口拒绝市场来源，聊天审核列表和统计不混入市场任务。审核不证明商品质量、库存合法或链接安全。升级先保证全部 worker 支持市场来源再显式启用；回退先关两模式并排空市场作业，未知 worker 不得吞掉未决审核。详细来源见 [冻结的旧审核合同](https://github.com/TokenNotIncluded/lmm-api-source/blob/53c945dccb3ef1a105261bc6a91c01dfc6f26191/docs/market-ai-review.md)。
 
-`assistant.agent_required` 是 AgentChat 唯一显式启用项。省略/false 不启用 AgentChat/agent journal；若独立 assistant 凭据及 PersonalText 就绪，可运行 PersonalChat，仅选择 delegation journal bundle。true 必须选择 delegation+agent bundle，核验独立凭据、AgentTurn、schema 与最小权限；任一缺失启动失败，不回退 PersonalChat。启动无 DDL/授权，运行中不自动切模式，capability/chat/journal 权限消费同一启动结果。
-
-调用绑定 conversation owner/tenant、actor、payer/sponsor 政策、tool/price version、预算、expiry、nonce、operation key。metadata 发现与有副作用 invoke 分离；先持久 operation 再请求外部，超时/ACK 丢失按原 call-id 查证，不盲重试购买、发信、转账。退款有原 call/失败证据且只能一次。
-
 MCP HTTP/SSE/Streamable 与 OAuth 保持各自固定协议。限制 redirect/DNS/内网、响应大小/期限、工具 schema 与结果秘密；网页/仓库/工具输出是不可信数据，不升级为服务指令。保留来源归属和许可。Pi provider 继续提供其明确的认证和模型能力，移除内置远控客户端、设备/会话控制、远控命令、工具和 scope；遗留远控配置不能重新注册这些能力。ssmcp 的独立远控能力不构成 LMM 已实现自动接入或桥接的证据。
-
-验证真实 GoPG 历史 + CorePG 委托模型 + 计数 MCP 的联合对话，真实 Go OS 重启后状态恢复；跨用户/会话/租户、伪造 payer/sponsor、撤权、版本/价格篡改、重复 execute、UNKNOWN、并发预算耗尽、退款重复和恶意输出。缺桥接/权限/账本时明确拒绝且无扣款；MemoryStore 或 controlledFunds 不能代替最终证据。
 
 ## ssmcpd 中继和流量包
 
@@ -215,7 +209,7 @@ Docker 冷构建和实际启动检查无 Go 的 Core、模块 DB/UID/secret/RPC�
 
 ## Web 与 CLI
 
-Web 验收清单按页面 × API × 角色 × 数据来源 × 失败/恢复生成，覆盖全部真实路由和动态子页：公开页/定价/法律、注册/协议/认证、管理与团队、Key/会话、模型/历史费用、钱包/订阅/转账/礼品、充值/退款、商店/客服、助手/工具及运营。能力关闭显示明确不可用；unknown 不显示零，401 不当空数据，隐藏菜单不抵扣后端。
+Web 验收清单按页面 × API × 角色 × 数据来源 × 失败/恢复生成，覆盖全部真实路由和动态子页：公开页/定价/法律、注册/协议/认证、管理与团队、Key/会话、模型/历史费用、钱包/转账/礼品、充值/退款、商店/客服、助手/工具及运营。能力关闭显示明确不可用；unknown 不显示零，401 不当空数据，隐藏菜单不抵扣后端。
 
 界面简约、留白、层级和金额单位清楚；保留简体中文、繁体中文、英语、法语、俄语、日语、越南语。桌面与窄屏/键盘/可见焦点、加载/空/失败/无权限、明暗主题及减少动效分别验证；XSS、URL Key、CSRF、cookie/redirect、401/403/503/UNKNOWN 和账号切换不得泄露或跨会话重派资金操作。截图脱敏，完整 typecheck、范围 lint/format、组件、build/bundle 和真实浏览器结果分别记录。
 

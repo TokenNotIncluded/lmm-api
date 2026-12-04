@@ -45,7 +45,7 @@
 
 ### PR879-R3：供应商与历史退款完整性
 
-按 [支付对齐合同](PAYMENT_PARITY.md) 的 provider/支付/订阅矩阵，逐项标明合成、sandbox、真实、未实现及所需验收。新支付退款引用原 Core intent 与 accepted proof；历史退款引用离线迁移的不可变 `LegacyPaymentBasis`，绑定原 provider namespace、transaction、商户、环境、币种、归属及累计整数额度。Opening balance 不能充当原充值，新的 native intent 不能替代历史支付依据。
+按 [支付对齐合同](PAYMENT_PARITY.md) 的 provider/支付矩阵与历史订阅证据，逐项标明合成、sandbox、真实、未实现及所需验收。新支付退款引用原 Core intent 与 accepted proof；历史退款引用离线迁移的不可变 `LegacyPaymentBasis`，绑定原 provider namespace、transaction、商户、环境、币种、归属及累计整数额度。Opening balance 不能充当原充值，新的 native intent 不能替代历史支付依据。
 
 覆盖部分退款累计、重复/乱序事件、扣款与退款竞争、签名错误、金额/币种冲突及渠道删除。只有可靠绑定的 dispatch/结果证据才允许释放退款 hold。缺少历史来源或尚未实现的供应商验签保持明确不可用，相关金额继续可追踪。
 

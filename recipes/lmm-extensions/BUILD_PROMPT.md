@@ -4,13 +4,13 @@
 
 模块按显式配置启用：商店商品/订单/购物车与完整购买退款，客服消息与归属，助手预设/会话/脱敏历史/归档、工具市场和 MCP 接入、运营和支付适配、公开法律文档快照。模块存在不代表启用。未装配模型执行的助手返回不可用，不伪造对话。扩展不得根据模型输出、浏览器角色或 host token 自行授权付款、管理动作或 sponsored payer。
 
-助手 `POST /api/assistant/chat` 在显式 `Accept: text/event-stream` 时输出已绑定原 turn 的有界 SSE；当前模型前缀只作可替换的暂态观察，只有 Core 持久 settled 回执可完成历史或宣称成功。按 conversation/turn 的只读 output 重连不启动模型或工具，提供当前前缀而非假装支持事件游标；显式 cancel 使用原操作，未知取消结果保留资金义务。断开观察不得自动取消、重发或创造新 turn。只有实际 Core 执行与流能力均可用时宣告 stream_enabled；未接通真实上游时保持不可用，不能用一次性 JSON 包装冒充流。
+生产组装忽略旧内置助手聊天与工具配置。保留独立的人工工单服务和商店客服，旧助手历史及其已发生的财务记录留存。
 
 ## 支付网关与业务范围
 
 支付适配负责向支付商下单、查询和接收回调，Core 决定这笔钱属于谁、能否入账以及能退多少。恢复旧单体 `3948a0a1ee1cefdd016a7aa45a11851545bb4b85` 的五类 provider：EPay、Stripe、Creem、Waffo Global、Waffo Pancake。EPay 包含支付宝、微信、LINUX DO Credit 和管理员明确配置的自定义 type；这些是同一协议下的支付方式。保留各网关独立的配置、凭据、环境和启用条件，不能以一个 Stripe 用例或一个 provider 枚举代替全部接入。
 
-钱包充值、套餐购买/续费、商店付款和退款分别实现并验收。旧钱包七个预设入口是 EPay 支付宝、EPay 微信、LINUX DO Credit、Stripe、Creem、Waffo、Waffo Pancake；Waffo Global 的卡、Apple Pay、Google Pay 是服务端配置的子方式。订阅恢复 EPay 一次性购买、Stripe/Creem 的周期支付、Pancake 一次性及订阅产品映射和平台余额支付。商店恢复平台余额、商户自有 EPay、商户自有 Pancake、平台 Pancake、平台 Linux DO；旧钱包有某个网关，不自动授予它商店结算能力。
+钱包充值、商店付款和退款分别实现并验收。旧钱包七个预设入口是 EPay 支付宝、EPay 微信、LINUX DO Credit、Stripe、Creem、Waffo、Waffo Pancake；Waffo Global 的卡、Apple Pay、Google Pay 是服务端配置的子方式。商店恢复平台余额、商户自有 EPay、商户自有 Pancake、平台 Pancake、平台 Linux DO；旧钱包有某个网关，不自动授予它商店结算能力。
 
 Linux DO 使用 EPay 协议并以 LDC 结算，保留显式单位与定价。普通支付宝、微信仍为 CNY，不能沿用同名币种标签把 LDC 当现金。商店平台 Linux DO 绑定 `https://credit.linux.do/epay`；任意 EPay 主机不继承 Linux DO 的退款 API。Pancake 的商店退款包含申请、查询、签名通知与实际执行证据，退款申请受理不等于退款成功；Linux DO 仅按其已核实的全额退款合同，任意商户 EPay 保留人工退款状态。
 
@@ -20,7 +20,7 @@ Core 保持支付订单资金权威。原始回调先由 Core 验证签名、商
 
 Web 用户入口先取得服务端渠道和精确报价，明确确认后才创建外部 checkout，再按原订单读取结果。固定商品金额不可由客户端修改；金额和 credits 使用精确十进制整数及明确单位。401、响应丢失、刷新页面不能自动重放金融写请求；支付商已收款和 Core 已入账分别展示，只有后者表示钱包到账。capability 与实际装配一致，通过三者联合验收核实。
 
-完整产品矩阵与固定源码证据由集成配方 `lmm-api/PAYMENT_PARITY.md` 维护；本包自身保留上述全部目标，不以该集成文档作为隐藏依赖。钱包充值通过不抵扣订阅、商店外部付款、退款闭环或真实支付商验收。
+完整产品矩阵与固定源码证据由集成配方 `lmm-api/PAYMENT_PARITY.md` 维护；本包自身保留上述全部目标，不以该集成文档作为隐藏依赖。钱包充值通过不抵扣商店外部付款、退款闭环或真实支付商验收。
 
 ## Coinbase Business Checkout
 
@@ -33,6 +33,8 @@ Web 用户入口先取得服务端渠道和精确报价，明确确认后才创�
 协议依据：[创建 Checkout](https://docs.cdp.coinbase.com/api-reference/business-api/rest-api/checkouts/create-checkout)、[JWT 认证](https://docs.cdp.coinbase.com/coinbase-business/authentication-authorization/api-key-authentication)、[签名验证](https://docs.cdp.coinbase.com/webhooks/verify-signatures)、[Checkout 事件](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/webhooks)与 [Sandbox](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/sandbox)。
 
 ## 宿主与运行边界
+
+停用 io.net 模型部署入口和凭据装配，保留已有远端实例、历史操作与凭据记录供核对。套餐下单和续费回调退役，Pancake 钱包和旧钱包回调的证据队列继续接收原始付款及退款事实。
 
 脚本仓库提供 `GET/PUT /api/scripts/repository` 和 `POST /api/scripts/repository/pull`，每次管理请求重新向 Core 验证管理员权限。配置读回只含仓库 URL、分支、版本和快照来源，不泄露秘密；保存携带读取时的 `revision`，冲突拒绝。公开 GitHub 仓库可先形成独立切片：仅从固定 GitHub archive 服务读取有界 ZIP，不运行 git、解压到文件系统或执行脚本；复用公共网络地址校验与超时，检查文件名、重复项、文件类型、数量及解压后总大小。私有仓库凭据接入须另行完成；未支持时明确拒绝非空密钥，不能静默丢弃后宣称保存成功。
 
