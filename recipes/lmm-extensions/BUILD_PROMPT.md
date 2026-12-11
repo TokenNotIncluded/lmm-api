@@ -44,7 +44,7 @@ Core 事件经持久投递，consumer 按事件 ID 去重；重启或 Go 停机�
 
 默认配置 /etc/lmm.conf.d/extensions.toml，秘密 /etc/lmm.conf.d/secrets/extensions/，状态 /var/lib/lmm/extensions/，临时 /run/lmm/extensions/。installer/owner 和 runtime 分离；普通启动不改结构，不创建数据库角色。公开法律文档只读快照不带服务凭证、不调用 Core。Web compat 仅显式装配，不能成为绕过 Core 的身份或资金捷径。
 
-Extore 活动授权、同步和原生插件已归档，保留商品来源和旧交易记录，导入商品转本地管理；不自动推送其 main 或触发部署。新的 Git 商店后端承担兑换码与自动兑换发货目标，实际实现和验收独立留证。未启用模块、超限、失败和依赖不可用要反馈准确错误，不返回空操作成功。
+保留商品来源和旧交易记录，既有导入商品由本地商店管理。新的 Git 商店后端承担兑换码与自动兑换发货目标，实际实现和验收独立留证。未启用模块、超限、失败和依赖不可用要反馈准确错误，不返回空操作成功。
 
 ## 独立 GitStore 模块
 

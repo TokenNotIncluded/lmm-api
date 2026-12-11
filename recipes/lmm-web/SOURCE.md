@@ -15,7 +15,7 @@
 
 ## 当前实现与证据
 
-父仓库 `git ls-tree HEAD generated/lmm-api-source` 给出实现提交；再从该源码提交读取 `apps/cli` 和 providers 的 gitlink。实现及其子模块不是隐藏的配方依赖，不进入 Markdown 配方归档。实施指南见[钱包与历史指南](https://github.com/TokenNotIncluded/lmm-api-source/blob/main/docs/wallet-history.md)和[Extore 指南](https://github.com/TokenNotIncluded/lmm-api-source/blob/main/docs/extore.md)，执行命令以固定源码内的文件为准。
+父仓库 `git ls-tree HEAD generated/lmm-api-source` 给出实现提交；再从该源码提交读取 `apps/cli` 和 providers 的 gitlink。实现及其子模块不是隐藏的配方依赖，不进入 Markdown 配方归档。实施指南见[钱包与历史指南](https://github.com/TokenNotIncluded/lmm-api-source/blob/main/docs/wallet-history.md)和[GitStore 指南](https://github.com/TokenNotIncluded/lmm-api-source/blob/main/docs/gitstore.md)，执行命令以固定源码内的文件为准。
 
 旧记录只证明其绑定输入和明确范围；代码存在、单项自测、合成上游、真实 PG/进程、浏览器、外部服务、发布和生产分别验收。来源文档不记录动态百分比或复制另一份待办。
 

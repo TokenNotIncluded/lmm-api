@@ -35,7 +35,7 @@
 
 7. Coinbase 用真实回环 HTTP 检查 JWT method/host/path、过期、nonce、金额原字节、UUIDv4 key 和固定官方端点；错币种、缺配置、错误返回主机及不匹配 checkout 拒绝。真实独立数据库验证创建前持久记录、并发点击、外部创建成功但响应丢失、进程重启及用户重复确认均不产生第二单；已知 checkout 的 GET 与原始回调可恢复。新旧签名头一致性、sandbox/live secret 混用及 success/failed/expired/refund 事件分别验收；自动退款入口拒绝。
 
-以上是持续验收要求。实际完成、失败、阻塞和未运行项由[源码进度列表](https://github.com/TokenNotIncluded/lmm-api-source/blob/main/docs/progress.md)关联固定回执；钱包充值不抵扣商店或真实支付商验收。Extore 归档须证明旧入口鉴权后明确拒绝、旧配置不再加载密钥或插件、回调清理仍有效，且历史商品、订单、提货、退款与账务不受删除；旧 Extore 联调不能抵扣新 Git 商店的兑换与发货验收。吞吐、内存和延迟按集成验收的预算独立测量。
+以上是持续验收要求。实际完成、失败、阻塞和未运行项由[源码进度列表](https://github.com/TokenNotIncluded/lmm-api-source/blob/main/docs/progress.md)关联固定回执；钱包充值不抵扣商店或真实支付商验收。验证本地管理的历史商品、订单、提货、退款和账务记录完整，并独立验收 Git 商店的兑换与发货。吞吐、内存和延迟按集成验收的预算独立测量。
 
 ## GitStore 端到端验收
 
