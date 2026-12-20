@@ -10,7 +10,9 @@
 | 原行为观察 `d468affecfd76a5123358732fb9a4e0cc1f63566` | 早期配方的源码观察依据，不表示当前实现 |
 | 迁出 `ff01f8456b978089bce08175cbd357c3d22c3983` → 源码仓初始 `06d8b4b7c9630106c6ef47425f9e67d333bd1548` | 仓库拆分来源 |
 | [本包历史来源原文](https://github.com/TokenNotIncluded/lmm-api/blob/8f11ef82ac3a20e33406f2cc7478b419e74bfbe6/recipes/lmm-api/SOURCE.md) | 逐轮变更提交、失败/通过范围及当时限制的固定记录 |
-| 2026-12-08 用户确认的 Git 商店目标 | 独立项目发布、平台托管 age 身份、文本／文件／卡密、可组合发货、一次性兑换、站内余额分账与卖家自有收款；完整要求在本包产品要求中固定 |
+| 2026-12-08 用户确认的 Git 商店目标 | 独立项目发布、平台托管 age 身份、文本／文件／卡密、可组合发货、一次性兑换、站内余额分账与卖家自有收款；原交付要求；现仅作历史保全来源 |
+
+2026-12-21 用户确认简化商店：停止 Git 商店新交易、仅保留卡密寄售及自营自动到账，历史权益不得删除；实现提交 [a349faed](https://github.com/TokenNotIncluded/lmm-api-source/commit/a349faed45a65483bf4dae1af1053a9628bb64fe)。
 
 支付另按集成配方 `PAYMENT_PARITY.md` 固定的 `3948a0a1ee1cefdd016a7aa45a11851545bb4b85` 解释，不假定与上述发布提交相同。
 
