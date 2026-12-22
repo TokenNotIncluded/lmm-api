@@ -16,6 +16,20 @@ recipkg build recipes/lmm-api --lang zh-CN
 git submodule update --init --recursive -- generated/lmm-api-source
 ```
 
+## Arch Linux（AUR）
+
+目前发布的是独立组件的预发布二进制包：
+
+```sh
+# Rust Core
+yay -S lmm-api-core-bin
+
+# Go Extensions
+yay -S lmm-api-extensions-bin
+```
+
+也可将 `yay` 替换为 `paru`。查看官方包页：[lmm-api-core-bin](https://aur.archlinux.org/packages/lmm-api-core-bin) · [lmm-api-extensions-bin](https://aur.archlinux.org/packages/lmm-api-extensions-bin)。具体版本、依赖与架构以各 AUR 配方为准。旧版 Go/Web 包属于不同的发布系列，不是当前 Core 或 Extensions 的替代品。
+
 - [产品要求](recipes/lmm-api/PRODUCT_REQUIREMENTS.md) · [生产验收](recipes/lmm-api/PRODUCTION_ACCEPTANCE.md)
 - [配方发布](.agents/RECIPKG.md) · [源码进度](https://github.com/TokenNotIncluded/lmm-api-source/blob/main/docs/progress.md)
 
