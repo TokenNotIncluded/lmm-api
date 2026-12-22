@@ -16,6 +16,20 @@ recipkg build recipes/lmm-api --lang en
 git submodule update --init --recursive -- generated/lmm-api-source
 ```
 
+## Arch Linux (AUR)
+
+The published component packages are pre-release binaries:
+
+```sh
+# Rust Core
+yay -S lmm-api-core-bin
+
+# Go Extensions
+yay -S lmm-api-extensions-bin
+```
+
+You can use `paru` instead of `yay`. See the official package pages: [lmm-api-core-bin](https://aur.archlinux.org/packages/lmm-api-core-bin) · [lmm-api-extensions-bin](https://aur.archlinux.org/packages/lmm-api-extensions-bin). The AUR recipes specify the versions, dependencies, and supported architectures. The older Go/Web packages belong to a separate release series and are not substitutes for the current Core or Extensions.
+
 - [Product requirements](recipes/lmm-api/PRODUCT_REQUIREMENTS.md) · [Production acceptance](recipes/lmm-api/PRODUCTION_ACCEPTANCE.md)
 - [Recipe releases](.agents/RECIPKG.md) · [Implementation progress](https://github.com/TokenNotIncluded/lmm-api-source/blob/main/docs/progress.md)
 
